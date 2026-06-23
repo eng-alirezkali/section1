@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasla - تعلم الإنجليزية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Tajawal', 'Inter', sans-serif;
+        }
+        
+        body {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .english-text {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .step-content {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+        }
+        
+        .btn-yellow {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-yellow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.4);
+        }
+        
+        .btn-audio {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            transition: all 0.2s ease;
+        }
+        
+        .btn-audio:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-audio.playing {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Word Tiles */
+        .word-tile {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .word-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .word-tile.selected {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: white;
+        }
+
+        /* Grammar Diagrams */
+        .grammar-diagram {
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .diagram-box {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+            border-right: 5px solid #2563EB;
+        }
+        
+        .diagram-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            font-size: 2rem;
+            color: #2563EB;
+        }
+        
+        .verb-conjugation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .conj-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #2563EB;
+            transition: transform 0.3s ease;
+        }
+        
+        .conj-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .conj-card.she {
+            border-top-color: #EC4899;
+        }
+        
+        .conj-card.he {
+            border-top-color: #3B82F6;
+        }
+        
+        .conj-card.they {
+            border-top-color: #10B981;
+        }
+        
+        .conj-card.we {
+            border-top-color: #F59E0B;
+        }
+
+        /* Timeline Diagram */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563EB, #10B981);
+            border-radius: 2px;
+        }
+        
+        .timeline-points {
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timeline-point {
+            background: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 3px solid #2563EB;
+            font-weight: bold;
+            color: #2563EB;
+        }
+
+        /* Drop Zones */
+        .drop-zone {
+            transition: all 0.3s ease;
+            border: 3px dashed #CBD5E1;
+        }
+        
+        .drop-zone.drag-over {
+            border-color: #2563EB;
+            background-color: #EFF6FF;
+        }
+
+        /* Progress Dots */
+        .quiz-progress-dot {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-progress-dot.active {
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.6);
+        }
+
+        .hidden-step {
+            display: none !important;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Vocab Table */
+        .vocab-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .vocab-table th,
+        .vocab-table td {
+            border: 1px solid #E5E7EB;
+            padding: 1rem;
+        }
+
+        /* Rule Cards */
+        .rule-card {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-right: 6px solid #F59E0B;
+        }
+        
+        .example-sentence {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-right: 5px solid #10B981;
+        }
+
+        /* Animation classes */
+        .bounce-in {
+            animation: bounceIn 0.6s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Header Styling */
+        .fasla-header {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+        }
+        
+        .fasla-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FBBF24 0%, #FDE68A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Matching Game Styles */
+        .match-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #2563EB;
+        }
+        
+        .match-card.selected {
+            border-color: #2563EB;
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: white;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .match-card.selected::after {
+            content: '👆';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .match-card.matched {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            border-color: #10B981;
+            transform: scale(1);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            pointer-events: none;
+        }
+        
+        .match-card.wrong-match {
+            animation: shake 0.5s ease;
+            border-color: #EF4444;
+            background-color: #FEE2E2;
+        }
+
+        /* Responsive fixes for Arabic */
+        @media (max-width: 768px) {
+            .verb-conjugation {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="fasla-header text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                        <span class="text-2xl">📚</span>
+                    </div>
+                    <h1 class="fasla-logo">Fasla</h1>
+                </div>
+                <span class="text-sm bg-white/20 px-4 py-2 rounded-full" id="step-indicator">الخطوة 1 من 4</span>
+            </div>
+            
+            <div class="relative">
+                <div class="flex justify-between mb-2">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-white text-blue-600 flex items-center justify-center text-lg font-bold transition-all duration-300" id="progress-1">1</div>
+                        <span class="text-xs mt-1 text-white font-medium">الفيديو</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/30 text-white flex items-center justify-center text-lg font-bold transition-all duration-300" id="progress-2">2</div>
+                        <span class="text-xs mt-1 text-white/70 font-medium">القراءة</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/30 text-white flex items-center justify-center text-lg font-bold transition-all duration-300" id="progress-3">3</div>
+                        <span class="text-xs mt-1 text-white/70 font-medium">القواعد</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/30 text-white flex items-center justify-center text-lg font-bold transition-all duration-300" id="progress-4">4</div>
+                        <span class="text-xs mt-1 text-white/70 font-medium">الاختبار</span>
+                    </div>
+                </div>
+                <div class="absolute top-5 left-0 right-0 h-1 bg-white/30 -z-10 mx-5">
+                    <div class="h-full bg-yellow-400 progress-bar" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Step 1: Video -->
+        <section id="step-1" class="step-content fade-in">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800">📹 درس الفيديو</h2>
+                    <p class="text-gray-600 mt-2">شاهد هذا الفيديو عن الروتين اليومي</p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="relative bg-gray-900 rounded-2xl overflow-hidden mb-6" style="padding-bottom: 56.25%;">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900">
+                            <div class="text-center text-white">
+                                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center cursor-pointer hover:bg-white/30 transition-all" onclick="playVideo()">
+                                    <svg class="w-12 h-12 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M6.3 5.84a.75.75 0 00-1.06 1.06l4.78 4.78-4.78 4.78a.75.75 0 101.06 1.06l5.25-5.25a.75.75 0 000-1.06L6.3 5.84z"/>
+                                    </svg>
+                                </div>
+                                <p class="text-xl font-bold">الروتين اليومي - الإنجليزية للمبتدئين</p>
+                            </div>
+                        </div>
+                        <video id="lesson-video" class="absolute inset-0 w-full h-full hidden" controls onended="videoEnded()">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    
+                    <div class="flex justify-start">
+                        <button onclick="goToStep(2)" class="btn-primary text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3">
+                            الانتقال إلى القراءة
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Reading -->
+        <section id="step-2" class="step-content hidden-step">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800">📖 القراءة والاستماع</h2>
+                    <p class="text-gray-600 mt-2">اقرأ النص واستمع إلى النطق الصحيح</p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Full Article Audio -->
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 mb-6">
+                        <button onclick="speakText(fullArticleText, 'full-article-btn')" id="full-article-btn" class="btn-audio w-full text-white py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.983 5.983 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.984 3.984 0 00-1.172-2.828 1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            🔊 الاستماع إلى المقال كاملاً
+                        </button>
+                    </div>
+                    
+                    <!-- Reading Text -->
+                    <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl p-8 mb-6">
+                        <p class="text-xl leading-loose text-gray-800" style="line-height: 2.5;">
+                            <span class="text-blue-600 font-bold text-2xl">Hello!</span> 
+                            <span class="bg-yellow-200 px-2 py-1 rounded">My name is Sarah.</span> 
+                            <span class="bg-green-200 px-2 py-1 rounded">I am 25 years old.</span> 
+                            <span class="bg-purple-200 px-2 py-1 rounded">I live in London with my family.</span> 
+                            <span class="bg-pink-200 px-2 py-1 rounded">Every morning, I wake up at 7 o'clock.</span> 
+                            <span class="bg-blue-200 px-2 py-1 rounded">I eat breakfast and drink coffee.</span> 
+                            <span class="bg-orange-200 px-2 py-1 rounded">Then I go to work by bus.</span> 
+                            <span class="bg-teal-200 px-2 py-1 rounded">I work in an office.</span> 
+                            <span class="bg-red-200 px-2 py-1 rounded">In the evening, I cook dinner and watch TV.</span> 
+                            <span class="bg-indigo-200 px-2 py-1 rounded">On weekends, I visit my friends.</span> 
+                            <span class="bg-yellow-300 px-2 py-1 rounded font-bold">I love my life!</span>
+                        </p>
+                    </div>
+
+                    <!-- Vocabulary Table -->
+                    <div class="bg-white rounded-2xl border-2 border-blue-200 overflow-hidden mb-6">
+                        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6">
+                            <h3 class="text-white font-bold text-xl flex items-center gap-3">
+                                <i class="fas fa-book"></i>
+                                جدول المفردات الكامل - كل كلمات المقال
+                            </h3>
+                        </div>
+                        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                            <table class="vocab-table w-full text-base">
+                                <thead class="sticky top-0 bg-gray-100">
+                                    <tr>
+                                        <th class="font-bold text-gray-700">🔊</th>
+                                        <th class="font-bold text-gray-700">الترجمة</th>
+                                        <th class="font-bold text-gray-700 english-text">الكلمة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vocab-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button onclick="goToStep(1)" class="px-6 py-3 text-gray-600 hover:text-gray-800 font-bold flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                            رجوع
+                        </button>
+                        <button onclick="goToStep(3)" class="btn-primary text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3">
+                            تعلم القواعد
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Enhanced Grammar -->
+        <section id="step-3" class="step-content hidden-step">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800">📚 شرح القواعد الكامل</h2>
+                    <p class="text-gray-600 mt-2">تعلم زمن المضارع البسيط بشكل شامل</p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Main Title -->
+                    <div class="text-center mb-8">
+                        <h3 class="text-4xl font-black text-blue-600 mb-4">زمن المضارع البسيط</h3>
+                        <p class="text-2xl text-gray-600">Simple Present Tense</p>
+                    </div>
+
+                    <!-- Section 1: When to Use -->
+                    <div class="rule-card">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                            <span class="text-3xl">🎯</span>
+                            متى نستخدم زمن المضارع البسيط؟
+                        </h4>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mt-6">
+                            <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                                <div class="text-5xl mb-4">🔄</div>
+                                <h5 class="font-bold text-lg mb-2">العادات والروتين</h5>
+                                <p class="text-gray-600">للتعبير عن أفعال نفعلها بانتظام يومياً</p>
+                                <p class="english-text text-blue-600 mt-2">I wake up at 7</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                                <div class="text-5xl mb-4">📅</div>
+                                <h5 class="font-bold text-lg mb-2">الحقائق العلمية</h5>
+                                <p class="text-gray-600">للتعبير عن حقائق ثابتة وعامة</p>
+                                <p class="english-text text-blue-600 mt-2">The sun rises</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                                <div class="text-5xl mb-4">⏰</div>
+                                <h5 class="font-bold text-lg mb-2">الجداول الزمنية</h5>
+                                <p class="text-gray-600">للتعبير عن مواعيد ثابتة</p>
+                                <p class="english-text text-blue-600 mt-2">The train leaves at 5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Structure Diagram -->
+                    <div class="grammar-diagram">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">🏗️</span>
+                            هيكل الجملة في المضارع البسيط
+                        </h4>
+                        
+                        <div class="diagram-box">
+                            <div class="flex flex-wrap items-center justify-center gap-4 text-lg">
+                                <div class="bg-blue-100 px-6 py-4 rounded-2xl border-2 border-blue-300">
+                                    <p class="font-bold text-blue-800">الفاعل</p>
+                                    <p class="english-text text-blue-600">Subject</p>
+                                    <p class="text-sm text-gray-500">I, You, We, They, He, She, It</p>
+                                </div>
+                                <span class="text-4xl text-blue-400">+</span>
+                                <div class="bg-green-100 px-6 py-4 rounded-2xl border-2 border-green-300">
+                                    <p class="font-bold text-green-800">الفعل</p>
+                                    <p class="english-text text-green-600">Verb</p>
+                                    <p class="text-sm text-gray-500">go, eat, work...</p>
+                                </div>
+                                <span class="text-4xl text-blue-400">+</span>
+                                <div class="bg-purple-100 px-6 py-4 rounded-2xl border-2 border-purple-300">
+                                    <p class="font-bold text-purple-800">بقية الجملة</p>
+                                    <p class="english-text text-purple-600">Object/Complement</p>
+                                    <p class="text-sm text-gray-500">to school, breakfast...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="diagram-arrow">⬇️</div>
+
+                        <div class="bg-yellow-50 rounded-2xl p-6 border-2 border-yellow-300">
+                            <p class="text-xl font-bold text-center text-gray-800">
+                                💡 القاعدة الذهبية: مع <span class="text-pink-600">He/She/It</span> نضيف <span class="bg-yellow-300 px-3 py-1 rounded">S</span> أو <span class="bg-yellow-300 px-3 py-1 rounded">ES</span> للفعل
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Verb Conjugation -->
+                    <div class="rule-card" style="background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%); border-color: #4F46E5;">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">📝</span>
+                            تصريف الأفعال (Verb Conjugation)
+                        </h4>
+                        
+                        <div class="verb-conjugation">
+                            <div class="conj-card we">
+                                <p class="english-text text-2xl font-bold text-gray-800 mb-2">I / We / You / They</p>
+                                <p class="text-gray-600 mb-3">نستخدم الفعل كما هو</p>
+                                <div class="bg-yellow-100 rounded-xl p-3">
+                                    <p class="english-text font-bold text-yellow-800">work</p>
+                                    <p class="english-text font-bold text-yellow-800">eat</p>
+                                    <p class="english-text font-bold text-yellow-800">go</p>
+                                </div>
+                            </div>
+                            <div class="conj-card he">
+                                <p class="english-text text-2xl font-bold text-blue-600 mb-2">He</p>
+                                <p class="text-gray-600 mb-3">نضيف S للفعل</p>
+                                <div class="bg-blue-100 rounded-xl p-3">
+                                    <p class="english-text font-bold text-blue-800">works</p>
+                                    <p class="english-text font-bold text-blue-800">eats</p>
+                                    <p class="english-text font-bold text-blue-800">goes</p>
+                                </div>
+                            </div>
+                            <div class="conj-card she">
+                                <p class="english-text text-2xl font-bold text-pink-600 mb-2">She</p>
+                                <p class="text-gray-600 mb-3">نضيف S للفعل</p>
+                                <div class="bg-pink-100 rounded-xl p-3">
+                                    <p class="english-text font-bold text-pink-800">works</p>
+                                    <p class="english-text font-bold text-pink-800">eats</p>
+                                    <p class="english-text font-bold text-pink-800">goes</p>
+                                </div>
+                            </div>
+                            <div class="conj-card they">
+                                <p class="english-text text-2xl font-bold text-green-600 mb-2">It</p>
+                                <p class="text-gray-600 mb-3">نضيف S للفعل</p>
+                                <div class="bg-green-100 rounded-xl p-3">
+                                    <p class="english-text font-bold text-green-800">works</p>
+                                    <p class="english-text font-bold text-green-800">eats</p>
+                                    <p class="english-text font-bold text-green-800">goes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: When to Add ES -->
+                    <div class="grammar-diagram" style="background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%);">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">⚠️</span>
+                            متى نضيف ES بدلاً من S؟
+                        </h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                <h5 class="font-bold text-xl mb-4 text-purple-800">الأفعال التي تنتهي بـ:</h5>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center gap-3 bg-purple-50 p-3 rounded-xl">
+                                        <span class="text-2xl">🅾️</span>
+                                        <span class="english-text font-bold">O</span>
+                                        <span class="text-gray-600">مثل: go → goes</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-purple-50 p-3 rounded-xl">
+                                        <span class="text-2xl">🇸</span>
+                                        <span class="english-text font-bold">S, SS</span>
+                                        <span class="text-gray-600">مثل: pass → passes</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-purple-50 p-3 rounded-xl">
+                                        <span class="text-2xl">❌</span>
+                                        <span class="english-text font-bold">X</span>
+                                        <span class="text-gray-600">مثل: fix → fixes</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-purple-50 p-3 rounded-xl">
+                                        <span class="text-2xl">🅱️</span>
+                                        <span class="english-text font-bold">CH, SH</span>
+                                        <span class="text-gray-600">مثل: watch → watches</span>
+                                    </li>
+                                    <li class="flex items-center gap-3 bg-purple-50 p-3 rounded-xl">
+                                        <span class="text-2xl">🅱️</span>
+                                        <span class="english-text font-bold">Z</span>
+                                        <span class="text-gray-600">مثل: buzz → buzzes</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                <h5 class="font-bold text-xl mb-4 text-orange-800">الأفعال التي تنتهي بـ Y:</h5>
+                                <div class="space-y-4">
+                                    <div class="bg-orange-50 p-4 rounded-xl">
+                                        <p class="font-bold text-orange-800 mb-2">إذا كان قبل Y حرف ساكن:</p>
+                                        <p class="english-text text-lg">study → studies</p>
+                                        <p class="english-text text-lg">fly → flies</p>
+                                        <p class="text-sm text-gray-600 mt-2">نحذف Y ونضيف IES</p>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-xl">
+                                        <p class="font-bold text-green-800 mb-2">إذا كان قبل Y حرف علة:</p>
+                                        <p class="english-text text-lg">play → plays</p>
+                                        <p class="english-text text-lg">stay → stays</p>
+                                        <p class="text-sm text-gray-600 mt-2">نضيف S فقط</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Negative Form -->
+                    <div class="rule-card" style="background: linear-gradient(135deg, #FECACA 0%, #FCA5A5 100%); border-color: #DC2626;">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">❌</span>
+                            النفي في المضارع البسيط
+                        </h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                <h5 class="font-bold text-xl mb-4 text-red-600">مع I / You / We / They</h5>
+                                <p class="text-gray-600 mb-4">نستخدم <span class="english-text font-bold bg-red-100 px-2 py-1 rounded">Don't</span></p>
+                                <div class="space-y-2">
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl">I <span class="text-red-600 font-bold">don't</span> like coffee.</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl">They <span class="text-red-600 font-bold">don't</span> work on Sundays.</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl">We <span class="text-red-600 font-bold">don't</span> eat meat.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                <h5 class="font-bold text-xl mb-4 text-red-600">مع He / She / It</h5>
+                                <p class="text-gray-600 mb-4">نستخدم <span class="english-text font-bold bg-red-100 px-2 py-1 rounded">Doesn't</span></p>
+                                <div class="space-y-2">
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl">He <span class="text-red-600 font-bold">doesn't</span> like coffee.</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl">She <span class="text-red-600 font-bold">doesn't</span> work on Sundays.</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl">It <span class="text-red-600 font-bold">doesn't</span> rain here.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-yellow-100 rounded-xl p-4 border-2 border-yellow-300">
+                            <p class="font-bold text-center text-yellow-800">
+                                ⚠️ بعد Don't / Doesn't نستخدم الفعل في المصدر (بدون إضافات)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Questions -->
+                    <div class="rule-card" style="background: linear-gradient(135deg, #A7F3D0 0%, #6EE7B7 100%); border-color: #059669;">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">❓</span>
+                            الأسئلة في المضارع البسيط
+                        </h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                <h5 class="font-bold text-xl mb-4 text-green-600">مع I / You / We / They</h5>
+                                <p class="text-gray-600 mb-4">نستخدم <span class="english-text font-bold bg-green-100 px-2 py-1 rounded">Do</span></p>
+                                <div class="space-y-2">
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl"><span class="text-green-600 font-bold">Do</span> you speak English?</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl"><span class="text-green-600 font-bold">Do</span> they live here?</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl"><span class="text-green-600 font-bold">Do</span> we need to go?</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                                <h5 class="font-bold text-xl mb-4 text-green-600">مع He / She / It</h5>
+                                <p class="text-gray-600 mb-4">نستخدم <span class="english-text font-bold bg-green-100 px-2 py-1 rounded">Does</span></p>
+                                <div class="space-y-2">
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl"><span class="text-green-600 font-bold">Does</span> he speak English?</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl"><span class="text-green-600 font-bold">Does</span> she live here?</p>
+                                    <p class="english-text text-lg bg-gray-50 p-3 rounded-xl"><span class="text-green-600 font-bold">Does</span> it work?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 7: 25 Examples -->
+                    <div class="grammar-diagram">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">💡</span>
+                            25 مثال على المضارع البسيط
+                        </h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-4" id="grammar-examples">
+                            <!-- Examples will be generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Section 8: Time Expressions -->
+                    <div class="rule-card" style="background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%); border-color: #7C3AED;">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">⏰</span>
+                            تعبيرات الزمن الشائعة
+                        </h4>
+                        
+                        <div class="flex flex-wrap gap-3 justify-center">
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Every day - كل يوم</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Always - دائماً</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Usually - عادةً</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Often - غالباً</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Sometimes - أحياناً</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Rarely - نادراً</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">Never - أبداً</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">In the morning - في الصباح</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">At night - في الليل</span>
+                            <span class="bg-white px-6 py-3 rounded-full shadow-md font-bold text-purple-800">On weekends - في عطلات الأسبوع</span>
+                        </div>
+                    </div>
+
+                    <!-- Section 9: Common Mistakes -->
+                    <div class="bg-red-50 rounded-2xl p-6 border-2 border-red-200 mb-6">
+                        <h4 class="text-2xl font-bold text-red-800 mb-6 flex items-center gap-3">
+                            <span class="text-3xl">⚠️</span>
+                            الأخطاء الشائعة وتصحيحها
+                        </h4>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-4">
+                                <span class="text-red-500 font-bold text-xl line-through">✗ He don't like</span>
+                                <span class="text-2xl">➡️</span>
+                                <span class="text-green-600 font-bold text-xl">✓ He doesn't like</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-4">
+                                <span class="text-red-500 font-bold text-xl line-through">✗ She go to school</span>
+                                <span class="text-2xl">➡️</span>
+                                <span class="text-green-600 font-bold text-xl">✓ She goes to school</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-4">
+                                <span class="text-red-500 font-bold text-xl line-through">✗ Do he work?</span>
+                                <span class="text-2xl">➡️</span>
+                                <span class="text-green-600 font-bold text-xl">✓ Does he work?</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button onclick="goToStep(2)" class="px-6 py-3 text-gray-600 hover:text-gray-800 font-bold flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                            رجوع
+                        </button>
+                        <button onclick="goToStep(4)" class="btn-yellow text-gray-900 px-8 py-4 rounded-2xl font-bold text-lg flex items-center gap-3">
+                            العب الألعاب!
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Games Quiz -->
+        <section id="step-4" class="step-content hidden-step">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-gray-100">
+                    <div class="flex items-center justify-between flex-wrap gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">🎮 ألعاب تعليمية</h2>
+                            <p class="text-gray-600 mt-2">العب وتعلم مع 35 سؤال تفاعلي</p>
+                        </div>
+                        <div class="text-right bg-blue-50 px-6 py-3 rounded-2xl">
+                            <span class="text-4xl font-bold text-blue-600" id="score-display">0</span>
+                            <span class="text-gray-400 text-xl">/ 35</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-bold">🔗 مطابقة</span>
+                        <span class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold">🧩 ترتيب</span>
+                        <span class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-bold">🎯 سحب</span>
+                        <span class="bg-orange-600 text-white px-4 py-2 rounded-full text-sm font-bold">✏️ فراغات</span>
+                        <span class="bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-bold">❓ صح/خطأ</span>
+                    </div>
+                    
+                    <div class="mt-4 flex items-center gap-1 overflow-x-auto pb-2" id="question-progress"></div>
+                </div>
+                
+                <div class="p-6">
+                    <div id="game-container" class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-3xl p-8 min-h-96">
+                        <!-- Games injected by JS -->
+                    </div>
+                    
+                    <div class="flex justify-between mt-6">
+                        <button onclick="goToStep(3)" class="px-6 py-3 text-gray-600 hover:text-gray-800 font-bold flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                            رجوع للقواعد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="step-content hidden-step">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden text-center p-8">
+                <div class="mb-6">
+                    <div class="w-32 h-32 mx-auto bg-gradient-to-br from-yellow-400 to-yellow-300 rounded-full flex items-center justify-center mb-4 animate-bounce">
+                        <svg class="w-16 h-16 text-yellow-900" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl font-black text-gray-800 mb-2">🎉 مبروك!</h2>
+                    <p class="text-gray-600 text-xl">لقد أكملت جميع الألعاب!</p>
+                </div>
+                
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 mb-6 max-w-lg mx-auto">
+                    <p class="text-gray-600 mb-2 text-xl">درجتك النهائية</p>
+                    <p class="text-6xl font-black text-blue-600 mb-2" id="final-score">0/35</p>
+                    <p class="text-2xl text-gray-700 font-bold" id="score-message"></p>
+                </div>
+                
+                <button onclick="restartLesson()" class="btn-primary text-white px-10 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    العب مرة أخرى!
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Data (keep all previous data)
+        const fullArticleText = "Hello! My name is Sarah. I am twenty-five years old. I live in London with my family. Every morning, I wake up at seven o'clock. I eat breakfast and drink coffee. Then I go to work by bus. I work in an office. In the evening, I cook dinner and watch TV. On weekends, I visit my friends. I love my life!";
+        
+        const vocabularyData = [
+            { word: "Hello", arabic: "مرحباً" },
+            { word: "My", arabic: "ـي" },
+            { word: "name", arabic: "اسم" },
+            { word: "is", arabic: "هو/هي" },
+            { word: "Sarah", arabic: "سارة" },
+            { word: "I", arabic: "أنا" },
+            { word: "am", arabic: "أكون" },
+            { word: "twenty-five", arabic: "خمسة وعشرون" },
+            { word: "years", arabic: "سنوات" },
+            { word: "old", arabic: "عمر" },
+            { word: "live", arabic: "أسكن" },
+            { word: "in", arabic: "في" },
+            { word: "London", arabic: "لندن" },
+            { word: "with", arabic: "مع" },
+            { word: "family", arabic: "عائلة" },
+            { word: "Every", arabic: "كل" },
+            { word: "morning", arabic: "صباح" },
+            { word: "wake up", arabic: "استيقظ" },
+            { word: "at", arabic: "في" },
+            { word: "seven", arabic: "سبعة" },
+            { word: "o'clock", arabic: "الساعة" },
+            { word: "eat", arabic: "آكل" },
+            { word: "breakfast", arabic: "فطور" },
+            { word: "and", arabic: "و" },
+            { word: "drink", arabic: "أشرب" },
+            { word: "coffee", arabic: "قهوة" },
+            { word: "Then", arabic: "ثم" },
+            { word: "go", arabic: "أذهب" },
+            { word: "to", arabic: "إلى" },
+            { word: "work", arabic: "عمل" },
+            { word: "by", arabic: "بواسطة" },
+            { word: "bus", arabic: "حافلة" },
+            { word: "office", arabic: "مكتب" },
+            { word: "evening", arabic: "مساء" },
+            { word: "cook", arabic: "أطبخ" },
+            { word: "dinner", arabic: "عشاء" },
+            { word: "watch", arabic: "أشاهد" },
+            { word: "TV", arabic: "تلفاز" },
+            { word: "On", arabic: "في" },
+            { word: "weekends", arabic: "عطلة نهاية الأسبوع" },
+            { word: "visit", arabic: "أزور" },
+            { word: "friends", arabic: "أصدقاء" },
+            { word: "love", arabic: "أحب" },
+            { word: "life", arabic: "حياة" }
+        ];
+
+        // 25 Grammar Examples
+        const grammarExamples = [
+            { en: "I wake up at 7 every day.", ar: "أنا أستيقظ في الساعة 7 كل يوم." },
+            { en: "She drinks coffee in the morning.", ar: "هي تشرب القهوة في الصباح." },
+            { en: "They work in an office.", ar: "هم يعملون في مكتب." },
+            { en: "He goes to school by bus.", ar: "هو يذهب إلى المدرسة بالحافلة." },
+            { en: "We eat breakfast at 8.", ar: "نحن نتناول الفطور في الساعة 8." },
+            { en: "My mother cooks dinner.", ar: "أمي تطبخ العشاء." },
+            { en: "The sun rises in the east.", ar: "الشمس تشرق من المشرق." },
+            { en: "Water boils at 100 degrees.", ar: "الماء يغلي عند 100 درجة." },
+            { en: "She doesn't like tea.", ar: "هي لا تحب الشاي." },
+            { en: "Do you speak English?", ar: "هل تتحدث الإنجليزية؟" },
+            { en: "He watches TV every night.", ar: "هو يشاهد التلفاز كل ليلة." },
+            { en: "I visit my friends on weekends.", ar: "أزور أصدقائي في عطلات نهاية الأسبوع." },
+            { en: "Sarah lives in London.", ar: "سارة تسكن في لندن." },
+            { en: "They don't go to school on Sunday.", ar: "هم لا يذهبون إلى المدرسة يوم الأحد." },
+            { en: "Does he work here?", ar: "هل يعمل هنا؟" },
+            { en: "It rains a lot in winter.", ar: "تمطر كثيراً في الشتاء." },
+            { en: "Birds fly in the sky.", ar: "الطيور تطير في السماء." },
+            { en: "I don't understand.", ar: "أنا لا أفهم." },
+            { en: "She studies English.", ar: "هي تدرس الإنجليزية." },
+            { en: "We play football on Fridays.", ar: "نحن نلعب كرة القدم يوم الجمعة." },
+            { en: "He doesn't eat meat.", ar: "هو لا يأكل اللحم." },
+            { en: "Do they live here?", ar: "هل يسكنون هنا؟" },
+            { en: "The shop opens at 9.", ar: "المحل يفتح في الساعة 9." },
+            { en: "I always brush my teeth.", ar: "أنا دائماً أفر أسناني." },
+            { en: "She never smokes.", ar: "هي لا تدخن أبداً." }
+        ];
+
+        // Keep all game questions from previous version
+        const gameQuestions = [
+            // Matching Games (7)
+            {
+                type: 'matching',
+                instruction: 'صل الكلمات الإنجليزية بمعانيها العربية',
+                pairs: [
+                    { id: 1, word: 'wake up', meaning: 'استيقظ' },
+                    { id: 2, word: 'breakfast', meaning: 'فطور' },
+                    { id: 3, word: 'office', meaning: 'مكتب' },
+                    { id: 4, word: 'coffee', meaning: 'قهوة' },
+                    { id: 5, word: 'evening', meaning: 'مساء' },
+                    { id: 6, word: 'friends', meaning: 'أصدقاء' },
+                    { id: 7, word: 'dinner', meaning: 'عشاء' }
+                ]
+            },
+            // Word Order Games (7)
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات لتكوين جملة صحيحة',
+                sentence: 'I wake up at 7',
+                words: ['7', 'up', 'at', 'wake', 'I'],
+                hint: 'أنا أستيقظ في الساعة 7'
+            },
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات',
+                sentence: 'She drinks coffee',
+                words: ['coffee', 'drinks', 'She'],
+                hint: 'هي تشرب القهوة'
+            },
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات',
+                sentence: 'I go to work by bus',
+                words: ['bus', 'work', 'by', 'go', 'to', 'I'],
+                hint: 'أذهب إلى العمل بالحافلة'
+            },
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات',
+                sentence: 'He lives in London',
+                words: ['London', 'in', 'lives', 'He'],
+                hint: 'هو يسكن في لندن'
+            },
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات',
+                sentence: 'They watch TV',
+                words: ['TV', 'watch', 'They'],
+                hint: 'هم يشاهدون التلفاز'
+            },
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات',
+                sentence: 'My name is Sarah',
+                words: ['Sarah', 'is', 'name', 'My'],
+                hint: 'اسمي سارة'
+            },
+            {
+                type: 'wordorder',
+                instruction: 'رتب الكلمات',
+                sentence: 'I cook dinner',
+                words: ['dinner', 'cook', 'I'],
+                hint: 'أنا أطبخ العشاء'
+            },
+            // Drag & Drop (5)
+            {
+                type: 'dragdrop',
+                instruction: 'اسحب الكلمة الصحيحة لإكمال الجملة',
+                sentence: 'I _____ up at 7.',
+                options: ['wake', 'cook', 'eat', 'drink'],
+                correct: 'wake',
+                hint: 'استيقظ'
+            },
+            {
+                type: 'dragdrop',
+                instruction: 'اسحب الكلمة الصحيحة',
+                sentence: 'She _____ coffee.',
+                options: ['cook', 'eat', 'drinks', 'watch'],
+                correct: 'drinks',
+                hint: 'تشرب'
+            },
+            {
+                type: 'dragdrop',
+                instruction: 'اسحب الكلمة الصحيحة',
+                sentence: 'I go to work by _____.',
+                options: ['car', 'bus', 'bike', 'train'],
+                correct: 'bus',
+                hint: 'حافلة'
+            },
+            {
+                type: 'dragdrop',
+                instruction: 'اسحب الكلمة الصحيحة',
+                sentence: 'He _____ TV every night.',
+                options: ['watch', 'watches', 'watching', 'watched'],
+                correct: 'watches',
+                hint: 'يشاهد'
+            },
+            {
+                type: 'dragdrop',
+                instruction: 'اسحب الكلمة الصحيحة',
+                sentence: 'I _____ breakfast.',
+                options: ['eat', 'eats', 'eating', 'ate'],
+                correct: 'eat',
+                hint: 'آكل'
+            },
+            // Fill in blanks (5)
+            {
+                type: 'fillblank',
+                instruction: 'أكمل الجملة',
+                sentenceBefore: 'My name ',
+                sentenceAfter: ' Sarah.',
+                answer: 'is',
+                hint: 'يكون'
+            },
+            {
+                type: 'fillblank',
+                instruction: 'أكمل الجملة',
+                sentenceBefore: 'I ',
+                sentenceAfter: ' in London.',
+                answer: 'live',
+                acceptableAnswers: ['live', 'Live'],
+                hint: 'أسكن'
+            },
+            {
+                type: 'fillblank',
+                instruction: 'أكمل الجملة',
+                sentenceBefore: 'She ',
+                sentenceAfter: ' dinner.',
+                answer: 'cooks',
+                acceptableAnswers: ['cooks', 'Cooks'],
+                hint: 'تطبخ'
+            },
+            {
+                type: 'fillblank',
+                instruction: 'أكمل الجملة',
+                sentenceBefore: 'They ',
+                sentenceAfter: ' my friends.',
+                answer: 'are',
+                hint: 'يكونون'
+            },
+            {
+                type: 'fillblank',
+                instruction: 'أكمل الجملة',
+                sentenceBefore: 'I visit friends on ',
+                sentenceAfter: '.',
+                answer: 'weekends',
+                acceptableAnswers: ['weekends', 'Weekends'],
+                hint: 'عطلات نهاية الأسبوع'
+            },
+            // True/False (5)
+            {
+                type: 'truefalse',
+                instruction: 'هل هذه الجملة صحيحة؟',
+                statement: 'She go to work.',
+                isTrue: false,
+                correctAnswer: 'She goes to work.',
+                explanation: 'مع She نضيف s للفعل: go → goes'
+            },
+            {
+                type: 'truefalse',
+                instruction: 'هل هذه الجملة صحيحة؟',
+                statement: 'I wake up at 7.',
+                isTrue: true,
+                explanation: 'صحيحة! مع I نستخدم الفعل بدون تغيير'
+            },
+            {
+                type: 'truefalse',
+                instruction: 'هل هذه الجملة صحيحة؟',
+                statement: "He don't like coffee.",
+                isTrue: false,
+                correctAnswer: "He doesn't like coffee.",
+                explanation: 'مع He نستخدم doesn\'t وليس don\'t'
+            },
+            {
+                type: 'truefalse',
+                instruction: 'هل هذه الجملة صحيحة؟',
+                statement: 'They work in an office.',
+                isTrue: true,
+                explanation: 'صحيحة! مع They نستخدم الفعل بدون تغيير'
+            },
+            {
+                type: 'truefalse',
+                instruction: 'هل هذه الجملة صحيحة؟',
+                statement: 'Sarah live in London.',
+                isTrue: false,
+                correctAnswer: 'Sarah lives in London.',
+                explanation: 'مع Sarah (she) نضيف s: live → lives'
+            },
+            // MCQ (6)
+            {
+                type: 'mcq',
+                instruction: 'اختر الإجابة الصحيحة',
+                question: 'ما معنى "wake up"؟',
+                options: ['ينام', 'يستيقظ', 'يأكل', 'يعمل'],
+                correct: 1,
+                explanation: 'wake up = يستيقظ'
+            },
+            {
+                type: 'mcq',
+                instruction: 'اختر الإجابة الصحيحة',
+                question: 'ما معنى "office"؟',
+                options: ['مستشفى', 'مدرسة', 'مكتب', 'بيت'],
+                correct: 2,
+                explanation: 'office = مكتب'
+            },
+            {
+                type: 'mcq',
+                instruction: 'اختر الإجابة الصحيحة',
+                question: '"He _____ to work." اختر الشكل الصحيح',
+                options: ['go', 'goes', 'going', 'gone'],
+                correct: 1,
+                explanation: 'مع He نضيف es: go → goes'
+            },
+            {
+                type: 'mcq',
+                instruction: 'اختر الإجابة الصحيحة',
+                question: 'ما معنى "dinner"؟',
+                options: ['فطور', 'غداء', 'عشاء', 'وجبة خفيفة'],
+                correct: 2,
+                explanation: 'dinner = العشاء (الوجبة المسائية)'
+            },
+            {
+                type: 'mcq',
+                instruction: 'اختر الإجابة الصحيحة',
+                question: '"_____ you speak English?" اختر السؤال الصحيح',
+                options: ['Do', 'Does', 'Are', 'Is'],
+                correct: 0,
+                explanation: 'مع you نستخدم Do'
+            },
+            {
+                type: 'mcq',
+                instruction: 'اختر الإجابة الصحيحة',
+                question: 'ما معنى "visit"؟',
+                options: ['يأكل', 'ينام', 'يزور', 'يذهب'],
+                correct: 2,
+                explanation: 'visit = يزور'
+            }
+        ];
+
+        // State
+        let currentStep = 1;
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = {};
+        let currentAudioBtn = null;
+        let selectedMatchCard = null;
+        let matchedPairs = 0;
+        let selectedWords = [];
+
+        // Functions (keep all previous functions, update initializeGrammarExamples)
+        function initializeVocabTable() {
+            const tbody = document.getElementById('vocab-table-body');
+            tbody.innerHTML = '';
+            vocabularyData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.className = index % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                row.innerHTML = `
+                    <td class="text-center">
+                        <button onclick="speakText('${item.word}', 'vocab-btn-${index}')" id="vocab-btn-${index}" class="btn-audio w-10 h-10 rounded-full text-white flex items-center justify-center">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </td>
+                    <td class="font-bold text-gray-700">${item.arabic}</td>
+                    <td class="english-text font-bold text-gray-800">${item.word}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function initializeGrammarExamples() {
+            const container = document.getElementById('grammar-examples');
+            container.innerHTML = '';
+            grammarExamples.forEach((example, index) => {
+                const div = document.createElement('div');
+                div.className = 'example-sentence';
+                div.innerHTML = `
+                    <div class="flex justify-between items-start gap-3">
+                        <button onclick="speakText('${example.en.replace(/'/g, "\\'")}', 'grammar-btn-${index}')" id="grammar-btn-${index}" class="btn-audio w-10 h-10 rounded-full text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-volume-up text-sm"></i>
+                        </button>
+                        <div class="flex-1 text-right">
+                            <p class="english-text font-bold text-gray-800 text-lg">${example.en}</p>
+                            <p class="text-gray-600 mt-1">${example.ar}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function speakText(text, btnId) {
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                if (currentAudioBtn) currentAudioBtn.classList.remove('playing');
+            }
+            if (currentAudioBtn && currentAudioBtn.id === btnId) {
+                currentAudioBtn = null;
+                return;
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.85;
+            utterance.pitch = 0.8;
+            
+            const voices = window.speechSynthesis.getVoices();
+            const maleVoice = voices.find(v => v.name.includes('Male') || v.name.includes('David') || v.name.includes('Google US English'));
+            if (maleVoice) utterance.voice = maleVoice;
+            
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                btn.classList.add('playing');
+                currentAudioBtn = btn;
+            }
+            
+            utterance.onend = () => {
+                if (btn) btn.classList.remove('playing');
+                currentAudioBtn = null;
+            };
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function goToStep(step) {
+            document.getElementById(`step-${currentStep}`).classList.add('hidden-step');
+            currentStep = step;
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden-step');
+            document.getElementById(`step-${currentStep}`).classList.add('fade-in');
+            updateProgress();
+            document.getElementById('step-indicator').textContent = `الخطوة ${step} من 4`;
+            
+            if (step === 2) initializeVocabTable();
+            else if (step === 3) initializeGrammarExamples();
+            else if (step === 4) initializeGames();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress() {
+            for (let i = 1; i <= 4; i++) {
+                const circle = document.getElementById(`progress-${i}`);
+                if (i <= currentStep) {
+                    circle.classList.remove('bg-white/30', 'text-white');
+                    circle.classList.add('bg-white', 'text-blue-600');
+                } else {
+                    circle.classList.add('bg-white/30', 'text-white');
+                    circle.classList.remove('bg-white', 'text-blue-600');
+                }
+            }
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = `${((currentStep - 1) / 3) * 100}%`;
+        }
+
+        function playVideo() {
+            const video = document.getElementById('lesson-video');
+            video.classList.remove('hidden');
+            video.previousElementSibling.classList.add('hidden');
+            video.play();
+        }
+
+        // Game functions (keep all previous game functions)
+        function initializeGames() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = {};
+            document.getElementById('score-display').textContent = '0';
+            
+            const progressContainer = document.getElementById('question-progress');
+            progressContainer.innerHTML = '';
+            const colors = ['bg-blue-500', 'bg-purple-500', 'bg-green-500', 'bg-orange-500', 'bg-pink-500'];
+            
+            gameQuestions.forEach((q, i) => {
+                const dot = document.createElement('div');
+                dot.className = `quiz-progress-dot w-3 h-3 rounded-full ${colors[i % 5]} flex-shrink-0 ${i === 0 ? 'active' : ''}`;
+                dot.id = `q-dot-${i}`;
+                progressContainer.appendChild(dot);
+            });
+            
+            renderGame();
+        }
+
+        function renderGame() {
+            const container = document.getElementById('game-container');
+            const question = gameQuestions[currentQuestion];
+            
+            const categoryColors = {
+                matching: 'bg-blue-600',
+                wordorder: 'bg-purple-600',
+                dragdrop: 'bg-green-600',
+                fillblank: 'bg-orange-600',
+                truefalse: 'bg-pink-600',
+                mcq: 'bg-indigo-600'
+            };
+            
+            const categoryNames = {
+                matching: 'مطابقة',
+                wordorder: 'ترتيب كلمات',
+                dragdrop: 'سحب وإفلات',
+                fillblank: 'ملء فراغات',
+                truefalse: 'صح/خطأ',
+                mcq: 'اختيار'
+            };
+            
+            let html = `
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm text-gray-500">السؤال ${currentQuestion + 1} من ${gameQuestions.length}</span>
+                        <span class="px-3 py-1 rounded-full text-xs text-white font-bold ${categoryColors[question.type]}">${categoryNames[question.type]}</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">${question.instruction}</h3>
+                    ${question.hint ? `<p class="text-gray-500 text-sm">💡 تلميح: ${question.hint}</p>` : ''}
+                </div>
+            `;
+            
+            switch(question.type) {
+                case 'matching':
+                    html += renderMatchingGame(question);
+                    break;
+                case 'wordorder':
+                    html += renderWordOrderGame(question);
+                    break;
+                case 'dragdrop':
+                    html += renderDragDropGame(question);
+                    break;
+                case 'fillblank':
+                    html += renderFillBlankGame(question);
+                    break;
+                case 'truefalse':
+                    html += renderTrueFalseGame(question);
+                    break;
+                case 'mcq':
+                    html += renderMCQGame(question);
+                    break;
+            }
+            
+            html += `
+                <div id="feedback-area" class="mt-6 hidden">
+                    <div class="rounded-2xl p-6" id="feedback-box">
+                        <p class="font-bold text-xl mb-2" id="feedback-title"></p>
+                        <p class="text-gray-700" id="feedback-text"></p>
+                    </div>
+                    <button onclick="nextGame()" class="mt-4 btn-yellow text-gray-900 px-8 py-4 rounded-2xl font-bold w-full text-lg">
+                        ${currentQuestion < gameQuestions.length - 1 ? 'السؤال التالي ⬅️' : 'انتهى! 🎉'}
+                    </button>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            
+            document.querySelectorAll('.quiz-progress-dot').forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentQuestion) dot.classList.add('active');
+                if (userAnswers[index]) dot.classList.add('completed');
+            });
+        }
+
+        // Keep all other game functions the same (renderMatchingGame, renderWordOrderGame, etc.)
+        // Just update the direction for Arabic layout
+        
+        function renderMatchingGame(question) {
+            let html = `
+                <div class="bg-blue-50 rounded-2xl p-4 mb-4 text-center">
+                    <p class="text-blue-800 font-bold">👆 انقر على كلمة ثم انقر على معناها المطابق</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+            `;
+            
+            html += '<div><h4 class="font-bold text-gray-700 mb-3 flex items-center gap-2"><span class="text-2xl">🇬🇧</span> الكلمات الإنجليزية</h4><div class="space-y-3">';
+            question.pairs.forEach(pair => {
+                html += `<div class="match-card bg-white p-5 rounded-xl shadow-md border-2 border-gray-200 english-text cursor-pointer hover:shadow-lg transition-all" data-id="${pair.id}" data-type="word" onclick="handleMatchClick(this)">
+                    <span class="font-bold text-xl">${pair.word}</span>
+                </div>`;
+            });
+            html += '</div></div>';
+            
+            html += '<div><h4 class="font-bold text-gray-700 mb-3 flex items-center gap-2"><span class="text-2xl">🇸🇦</span> المعاني العربية</h4><div class="space-y-3">';
+            const shuffledMeanings = [...question.pairs].sort(() => Math.random() - 0.5);
+            shuffledMeanings.forEach(pair => {
+                html += `<div class="match-card bg-white p-5 rounded-xl shadow-md border-2 border-gray-200 cursor-pointer hover:shadow-lg transition-all" data-id="${pair.id}" data-type="meaning" onclick="handleMatchClick(this)">
+                    <span class="font-bold text-xl">${pair.meaning}</span>
+                </div>`;
+            });
+            html += '</div></div></div>';
+            
+            matchedPairs = 0;
+            selectedMatchCard = null;
+            return html;
+        }
+
+        function handleMatchClick(card) {
+            // إذا كانت البطاقة مطابقة بالفعل، لا تفعل شيئاً
+            if (card.classList.contains('matched')) {
+                return;
+            }
+            
+            // إذا لم يكن هناك بطاقة مختارة بعد
+            if (!selectedMatchCard) {
+                selectedMatchCard = card;
+                card.classList.add('selected');
+                card.style.transform = 'scale(1.05)';
+                return;
+            }
+            
+            // إذا كان المستخدم ينقر على نفس البطاقة مرة أخرى
+            if (selectedMatchCard === card) {
+                card.classList.remove('selected');
+                card.style.transform = 'scale(1)';
+                selectedMatchCard = null;
+                return;
+            }
+            
+            // التحقق من المطابقة
+            const prevCard = selectedMatchCard;
+            const currentId = card.dataset.id;
+            const prevId = prevCard.dataset.id;
+            
+            if (currentId === prevId) {
+                // ✅ مطابقة صحيحة
+                card.classList.add('matched');
+                prevCard.classList.add('matched');
+                card.classList.remove('selected');
+                prevCard.classList.remove('selected');
+                card.style.transform = 'scale(1)';
+                prevCard.style.transform = 'scale(1)';
+                
+                // إضافة علامة صح
+                card.innerHTML += ' ✅';
+                prevCard.innerHTML += ' ✅';
+                
+                selectedMatchCard = null;
+                matchedPairs++;
+                
+                // تشغيل صوت النجاح (اختياري)
+                if (matchedPairs === gameQuestions[currentQuestion].pairs.length) {
+                    setTimeout(() => {
+                        score++;
+                        document.getElementById('score-display').textContent = score;
+                        showGameFeedback(true, 'ممتاز! لقد طابقت كل الأزواج! 🎉');
+                    }, 500);
+                }
+            } else {
+                // ❌ مطابقة خاطئة
+                card.classList.add('wrong-match');
+                prevCard.classList.add('wrong-match');
+                
+                setTimeout(() => {
+                    card.classList.remove('wrong-match', 'selected');
+                    prevCard.classList.remove('wrong-match', 'selected');
+                    card.style.transform = 'scale(1)';
+                    prevCard.style.transform = 'scale(1)';
+                    selectedMatchCard = null;
+                }, 600);
+            }
+        }
+
+        function renderWordOrderGame(question) {
+            let html = `<div class="text-center mb-6"><p class="text-gray-600 mb-2">تلميح: ${question.hint}</p></div>`;
+            html += '<div class="flex flex-wrap justify-center gap-3 mb-6" id="word-bank">';
+            question.words.forEach((word, index) => {
+                html += `<div class="word-tile bg-white px-6 py-3 rounded-xl shadow-md border-2 border-blue-200 font-bold text-lg cursor-pointer english-text" data-word="${word}" onclick="handleWordTileClick(this)">${word}</div>`;
+            });
+            html += '</div>';
+            html += '<div class="bg-blue-50 rounded-2xl p-6 min-h-20 flex flex-wrap items-center justify-center gap-2 border-2 border-dashed border-blue-300" id="answer-area"></div>';
+            html += '<div class="flex justify-center gap-3 mt-4">';
+            html += '<button onclick="checkWordOrder()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold">تحقق</button>';
+            html += '<button onclick="resetWordOrder()" class="px-4 py-3 text-gray-600 hover:text-gray-800 font-bold">🔄 إعادة</button>';
+            html += '</div>';
+            return html;
+        }
+
+        function handleWordTileClick(tile) {
+            if (tile.classList.contains('selected')) return;
+            
+            tile.classList.add('selected');
+            selectedWords.push(tile.dataset.word);
+            
+            const answerArea = document.getElementById('answer-area');
+            const span = document.createElement('span');
+            span.className = 'bg-blue-600 text-white px-4 py-2 rounded-lg font-bold english-text';
+            span.textContent = tile.dataset.word;
+            answerArea.appendChild(span);
+        }
+
+        function resetWordOrder() {
+            selectedWords = [];
+            document.querySelectorAll('.word-tile').forEach(tile => tile.classList.remove('selected'));
+            document.getElementById('answer-area').innerHTML = '';
+        }
+
+        function checkWordOrder() {
+            const question = gameQuestions[currentQuestion];
+            const userSentence = selectedWords.join(' ');
+            
+            if (userSentence.toLowerCase() === question.sentence.toLowerCase()) {
+                score++;
+                document.getElementById('score-display').textContent = score;
+                showGameFeedback(true, 'جملة ممتازة! ✅');
+            } else {
+                showGameFeedback(false, `الجملة الصحيحة هي: "${question.sentence}"`);
+            }
+        }
+
+        function renderDragDropGame(question) {
+            let html = `
+                <div class="text-center mb-6">
+                    <p class="text-2xl font-bold text-gray-800 mb-4 english-text">${question.sentence.replace('_____', '___')}</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 mb-6">
+            `;
+            question.options.forEach((option, index) => {
+                html += `<div class="drag-item bg-white px-6 py-3 rounded-xl shadow-md border-2 border-gray-200 font-bold text-lg cursor-grab english-text" draggable="true" data-word="${option}" ondragstart="dragStart(event)" ondragend="dragEnd(event)">${option}</div>`;
+            });
+            html += '</div>';
+            html += `
+                <div class="drop-zone bg-gray-100 rounded-2xl p-8 text-center min-h-24 flex items-center justify-center" 
+                     ondragover="dragOver(event)" ondrop="drop(event)" ondragleave="dragLeave(event)" id="drop-zone">
+                    <span class="text-gray-400 text-lg">اسحب الكلمة الصحيحة هنا</span>
+                </div>
+            `;
+            return html;
+        }
+
+        function dragStart(e) {
+            e.dataTransfer.setData('text', e.target.dataset.word);
+            e.target.classList.add('dragging');
+        }
+
+        function dragEnd(e) {
+            e.target.classList.remove('dragging');
+        }
+
+        function dragOver(e) {
+            e.preventDefault();
+            document.getElementById('drop-zone').classList.add('drag-over');
+        }
+
+        function dragLeave(e) {
+            document.getElementById('drop-zone').classList.remove('drag-over');
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            const dropZone = document.getElementById('drop-zone');
+            dropZone.classList.remove('drag-over');
+            
+            const word = e.dataTransfer.getData('text');
+            const question = gameQuestions[currentQuestion];
+            
+            if (word === question.correct) {
+                dropZone.innerHTML = `<span class="text-2xl font-bold text-green-600 english-text">${word} ✓</span>`;
+                dropZone.classList.add('correct');
+                score++;
+                document.getElementById('score-display').textContent = score;
+                showGameFeedback(true, 'صحيح! 🎉');
+            } else {
+                showGameFeedback(false, `الإجابة الصحيحة هي: "${question.correct}"`);
+            }
+        }
+
+        function renderFillBlankGame(question) {
+            return `
+                <div class="text-center mb-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-lg inline-block">
+                        <p class="text-2xl font-bold text-gray-800 english-text" dir="ltr" style="unicode-bidi: embed;">
+                            ${question.sentenceBefore} 
+                            <input type="text" id="blank-input" class="blank-input text-2xl w-32 mx-2 border-b-4 border-blue-300 focus:border-blue-600 outline-none text-center english-text" autocomplete="off" dir="ltr"> 
+                            ${question.sentenceAfter}
+                        </p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button onclick="checkFillBlank()" class="btn-primary text-white px-8 py-4 rounded-2xl font-bold text-lg">تحقق</button>
+                </div>
+            `;
+        }
+
+        function checkFillBlank() {
+            const input = document.getElementById('blank-input');
+            const answer = input.value.trim();
+            const question = gameQuestions[currentQuestion];
+            
+            const isCorrect = question.acceptableAnswers ? 
+                question.acceptableAnswers.includes(answer) : 
+                answer.toLowerCase() === question.answer.toLowerCase();
+            
+            if (isCorrect) {
+                input.classList.add('correct');
+                score++;
+                document.getElementById('score-display').textContent = score;
+                showGameFeedback(true, 'صحيح! ✅');
+            } else {
+                input.classList.add('wrong');
+                showGameFeedback(false, `الإجابة الصحيحة هي: "${question.answer}"`);
+            }
+            input.disabled = true;
+        }
+
+        function renderTrueFalseGame(question) {
+            return `
+                <div class="text-center mb-8">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg mb-6">
+                        <p class="text-2xl font-bold text-gray-800 mb-4 english-text">"${question.statement}"</p>
+                        <p class="text-gray-500">هل هذه الجملة صحيحة؟</p>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-4">
+                    <button onclick="checkTrueFalse(true)" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-2xl font-bold text-xl transition-all transform hover:scale-105">
+                        ✓ صح
+                    </button>
+                    <button onclick="checkTrueFalse(false)" class="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-2xl font-bold text-xl transition-all transform hover:scale-105">
+                        ✗ خطأ
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkTrueFalse(answer) {
+            const question = gameQuestions[currentQuestion];
+            const isCorrect = answer === question.isTrue;
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById('score-display').textContent = score;
+                showGameFeedback(true, 'صحيح! 🎉');
+            } else {
+                let msg = question.correctAnswer ? 
+                    `الجملة الصحيحة هي: "${question.correctAnswer}"` : 
+                    'هذه الجملة غير صحيحة';
+                showGameFeedback(false, msg + '<br><span class="text-sm">' + question.explanation + '</span>');
+            }
+        }
+
+        function renderMCQGame(question) {
+            let html = `
+                <div class="mb-6">
+                    <p class="text-xl font-bold text-gray-800 mb-4">${question.question}</p>
+                </div>
+                <div class="space-y-3">
+            `;
+            question.options.forEach((option, index) => {
+                html += `
+                    <button onclick="checkMCQ(${index})" class="w-full bg-white p-4 rounded-xl shadow-sm border-2 border-gray-200 text-right hover:border-blue-400 hover:bg-blue-50 transition-all" id="mcq-${index}">
+                        <span class="text-lg font-medium">${option}</span>
+                    </button>
+                `;
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function checkMCQ(selectedIndex) {
+            const question = gameQuestions[currentQuestion];
+            const isCorrect = selectedIndex === question.correct;
+            
+            document.querySelectorAll('[id^="mcq-"]').forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('bg-green-100', 'border-green-500');
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-500');
+                }
+            });
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById('score-display').textContent = score;
+                showGameFeedback(true, 'صحيح! ✅<br><span class="text-sm">' + question.explanation + '</span>');
+            } else {
+                showGameFeedback(false, 'غير صحيح<br><span class="text-sm">' + question.explanation + '</span>');
+            }
+        }
+
+        function showGameFeedback(isCorrect, message) {
+            const feedbackArea = document.getElementById('feedback-area');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+            
+            feedbackArea.classList.remove('hidden');
+            
+            if (isCorrect) {
+                feedbackBox.className = 'rounded-2xl p-6 bg-green-100 border-2 border-green-300 text-center';
+                feedbackTitle.className = 'font-bold text-2xl mb-2 text-green-800';
+                feedbackTitle.textContent = '🎉 صحيح!';
+                createConfetti();
+            } else {
+                feedbackBox.className = 'rounded-2xl p-6 bg-red-100 border-2 border-red-300 text-center';
+                feedbackTitle.className = 'font-bold text-2xl mb-2 text-red-800';
+                feedbackTitle.textContent = '❌ حاول مرة أخرى';
+            }
+            
+            feedbackText.innerHTML = message;
+        }
+
+        function nextGame() {
+            userAnswers[currentQuestion] = true;
+            if (currentQuestion < gameQuestions.length - 1) {
+                currentQuestion++;
+                selectedWords = [];
+                selectedMatchCard = null;
+                matchedPairs = 0;
+                renderGame();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('step-4').classList.add('hidden-step');
+            document.getElementById('results-screen').classList.remove('hidden-step');
+            document.getElementById('results-screen').classList.add('fade-in');
+            
+            document.getElementById('final-score').textContent = `${score}/${gameQuestions.length}`;
+            
+            const percentage = (score / gameQuestions.length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = '🏆 ممتاز جداً!';
+                createConfetti();
+            } else if (percentage >= 70) {
+                message = '👏 عمل رائع!';
+                createConfetti();
+            } else if (percentage >= 50) {
+                message = '👍 جهد جيد!';
+            } else {
+                message = '💪 واصل التدريب!';
+            }
+            
+            document.getElementById('score-message').textContent = message;
+        }
+
+        function createConfetti() {
+            const colors = ['#FBBF24', '#2563EB', '#10B981', '#EF4444', '#8B5CF6', '#EC4899'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function restartLesson() {
+            currentStep = 1;
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = {};
+            selectedWords = [];
+            
+            document.getElementById('results-screen').classList.add('hidden-step');
+            document.getElementById('step-1').classList.remove('hidden-step');
+            document.getElementById('step-1').classList.add('fade-in');
+            
+            updateProgress();
+            document.getElementById('step-indicator').textContent = 'الخطوة 1 من 4';
+            
+            const video = document.getElementById('lesson-video');
+            video.pause();
+            video.currentTime = 0;
+            video.classList.add('hidden');
+            video.previousElementSibling.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+            window.speechSynthesis.getVoices();
+        });
+    </script>
+</body>
+</html>
